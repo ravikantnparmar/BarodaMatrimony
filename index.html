@@ -95,6 +95,8 @@
     html {
       scroll-behavior: smooth;
       font-family: var(--font-universal);
+      overflow-x: hidden;
+      max-width: 100%;
     }
 
     body {
@@ -2227,7 +2229,11 @@
       }
 
       .astro-calculator-grid {
-        grid-template-columns: 1f    @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
       /* Mobile Container & Alignment */
       .container {
         width: 100% !important;
@@ -2605,7 +2611,91 @@
 0%;
       }
     }
-  </style>
+  
+    /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       MOBILE POLISH â€” Professional Hero & Layout Fixes
+       â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+
+    /* Utility bar: hide on mobile â€” too complex, causes overflow */
+    @media (max-width: 768px) {
+      .utility-bar {
+        display: none !important;
+      }
+
+      /* Header: prevent overflow */
+      .header-inner {
+        max-width: 100%;
+        overflow: hidden;
+      }
+
+      .brand-text p {
+        display: none !important;
+      }
+
+      /* Hero tag: wrap properly on narrow screens */
+      .hero-tag {
+        display: flex;
+        flex-wrap: wrap;
+        white-space: normal !important;
+        font-size: 11px;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        line-height: 1.5;
+      }
+
+      /* Hero h1 and lead: ensure they stay within container */
+      .hero h1 {
+        overflow-wrap: break-word;
+        word-break: break-word;
+        hyphens: auto;
+        max-width: 100%;
+      }
+
+      .hero p.lead {
+        overflow-wrap: break-word;
+        word-break: break-word;
+        max-width: 100%;
+      }
+
+      /* Search console: no overflow allowed */
+      .search-console {
+        overflow: hidden;
+      }
+
+      /* Search tabs: hide scrollbar, ensure no overflow */
+      .search-console-tabs {
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        max-width: 100%;
+      }
+
+      /* Metric numbers: tighter so they don't clip */
+      .metric-num {
+        font-size: 20px !important;
+        word-break: break-all;
+        overflow-wrap: break-word;
+      }
+
+      .metrics-grid {
+        overflow: hidden;
+      }
+
+      /* Hero section: solid overflow control */
+      .hero {
+        overflow-x: clip !important;
+        max-width: 100vw;
+      }
+
+      /* Container: lock to viewport width */
+      .container {
+        max-width: 100vw !important;
+        overflow: hidden;
+      }
+    }
+</style>
 </head>
 
 <body>

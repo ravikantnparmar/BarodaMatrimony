@@ -768,7 +768,7 @@
     .search-select-wrap::after {
       content: '';
       position: absolute;
-      right: 12px;
+      right: 14px;
       top: 50%;
       width: 7px;
       height: 7px;
@@ -776,6 +776,7 @@
       border-bottom: 2px solid var(--maroon);
       pointer-events: none;
       transform: translateY(-70%) rotate(45deg);
+      z-index: 2;
     }
 
     .search-select {
@@ -2226,11 +2227,16 @@
       }
 
       .astro-calculator-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1f    @media (max-width: 768px) {
+      /* Mobile Container & Alignment */
+      .container {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 16px !important;
+        margin: 0 auto !important;
+        box-sizing: border-box !important;
       }
-    }
 
-    @media (max-width: 768px) {
       .nav-actions .btn {
         display: none;
       }
@@ -2241,13 +2247,21 @@
         padding: 0 8px;
       }
 
-      /* Hero Section - Balanced Mobile Proportions */
+      /* Hero Section - Perfectly Aligned & Balanced */
       .hero {
-        padding: 22px 0 30px;
+        padding: 24px 0 32px;
+        overflow-x: clip;
       }
 
       .hero-split-grid {
-        gap: 20px;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 22px;
+        width: 100%;
+      }
+
+      .hero-wrap {
+        width: 100%;
+        min-width: 0;
       }
 
       .hero-tag {
@@ -2259,28 +2273,38 @@
       }
 
       .hero h1 {
-        font-size: 24px;
-        line-height: 1.25;
+        font-size: 23px;
+        line-height: 1.28;
         margin-bottom: 8px;
         letter-spacing: -0.01em;
+        word-break: normal;
       }
 
       .hero p.lead {
         font-size: 13px;
         line-height: 1.5;
-        margin-bottom: 14px;
+        margin-bottom: 16px;
         color: #e5d8da;
-        word-break: break-word;
+        word-break: normal;
+        max-width: 100%;
       }
 
-      /* Compact Smart 2-Column Search Console */
+      /* Professional Compact Search Console */
       .search-console {
-        padding: 14px 14px;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        padding: 16px 14px;
         border-radius: 16px;
-        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+        border-top: 3px solid var(--gold);
+        border-left: 1px solid rgba(212, 175, 55, 0.4);
+        border-right: 1px solid rgba(212, 175, 55, 0.4);
+        border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
       }
 
       .search-console-tabs {
+        display: flex;
         gap: 6px;
         margin-bottom: 12px;
         padding-bottom: 8px;
@@ -2295,63 +2319,98 @@
       .search-tab {
         font-size: 11.5px;
         padding: 5px 12px;
+        flex-shrink: 0;
       }
 
       .search-fields-grid {
-        grid-template-columns: repeat(2, 1fr);
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         gap: 10px 10px;
+        width: 100%;
       }
 
-      .search-field:first-child {
+      .search-field {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .search-field:nth-child(1) {
         grid-column: span 2;
       }
 
-      .search-field:last-child {
+      .search-field:nth-child(6) {
         grid-column: span 2;
       }
 
       .search-field label {
-        font-size: 11px;
+        font-size: 10.5px;
         letter-spacing: 0.3px;
         margin-bottom: 4px;
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .search-select-wrap {
+        position: relative;
+        width: 100%;
+        min-width: 0;
+      }
+
+      .search-select-wrap::after {
+        right: 12px !important;
+        z-index: 2 !important;
       }
 
       .search-select {
-        height: 40px;
-        font-size: 13px;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        height: 42px;
+        font-size: 12.5px;
         padding: 0 28px 0 10px;
         border-radius: 8px;
         background: #fdfbf7;
-        border-color: #ebdcd0;
+        border: 1.5px solid #dfd2c6;
       }
 
       .search-btn {
-        height: 44px;
+        width: 100% !important;
+        height: 46px;
         font-size: 14px;
         border-radius: 8px;
         margin-top: 4px;
       }
 
-      /* Hero Showcase Card - Elegant Scaled Mobile Presentation */
+      /* Hero Showcase Card - Seamless Alignment */
       .hero-showcase-visual {
+        width: 100%;
+        min-width: 0;
         margin-top: 6px;
       }
 
       .hero-showcase-card {
-        max-width: 100%;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
         border-radius: 18px;
-        border-width: 1.5px;
-        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+        border: 1.5px solid var(--gold);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
       }
 
       .hero-showcase-media {
+        width: 100%;
         height: 220px;
+        overflow: hidden;
       }
 
       .hero-floating-badge-1,
       .hero-floating-badge-2 {
         font-size: 10px;
-        padding: 3px 8px;
+        padding: 4px 8px;
         top: 10px;
       }
 
@@ -2364,11 +2423,11 @@
       }
 
       .hero-showcase-caption {
-        padding: 12px 14px;
+        padding: 14px 16px;
       }
 
       .hero-showcase-caption h4 {
-        font-size: 15px;
+        font-size: 16px;
         margin-bottom: 2px;
       }
 
@@ -2384,17 +2443,19 @@
 
       /* Trust Metrics - High End 2x2 Mobile Tiles */
       .metrics-bar {
-        padding: 20px 0;
+        padding: 22px 0;
         background: #fff;
       }
 
       .metrics-grid {
-        grid-template-columns: repeat(2, 1fr);
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         gap: 10px;
+        width: 100%;
       }
 
       .metric-item {
-        background: #fdfcf9;
+        background: #fdfbf7;
         border: 1px solid var(--border-subtle);
         border-radius: 12px;
         padding: 12px 8px;
@@ -2427,7 +2488,7 @@
         margin-top: 2px;
       }
 
-      /* Sections Stacking */
+      /* Other Mobile Sections */
       .pricing-grid,
       .stories-grid,
       .footer-grid,
@@ -2539,6 +2600,9 @@
 
       .biodata-actions-bar .btn {
         width: 100%;
+      }
+    }
+0%;
       }
     }
   </style>
